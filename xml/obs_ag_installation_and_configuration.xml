@@ -424,7 +424,7 @@ openssl rsa -in secret.pem -out _pubkey -outform PEM -pubout
    <sect3 xml:id="simple-installation-frontend-installation-mysql-setup">
     <title>MySQL Setup</title>
     <para>Make sure that the mysql server is started on every system reboot
-     (use "insserv mysql" for permanent start). You should run
+     (use "systemctl enable mysql" for permanent start). You should run
      mysql_secure_installation and follow the instructions.</para>
     <para>Create the empty production databases:</para>
     <screen># mysql -u root -p
