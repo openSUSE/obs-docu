@@ -8,7 +8,7 @@
  xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1"
  xml:id="source-publish">
  <title>Source Publisher</title>
- <para>The job of the source publish service is to publish all sources for 
+ <para>The job of the source publish service is to publish all sources
 directly before published binaries. This will include the sources of repackaged
 binaries. For example, the sources of RPMs which are used inside of product, 
 appliance or container images. A prerequisite for this is that OBS has enabled

@@ -776,7 +776,7 @@ openSUSE:12.3 project as specified on the opensuse.org Build Service.
    LibreOffice) you should not run OBS workers on the same host as the rest of
    the back-end daemons.</para>
   <important>
-   <para>You back-end need to be configured to use the correct hostnames for
+   <para>Your back-end need to be configured to use the correct hostnames for
     the repo and source server and the ports need to be reachable by the
     workers. Also, the IP addresses of the workers need to be allowed to connect
     the services. (look at the
@@ -816,7 +816,7 @@ systemctl start obsworker</screen>
   </important>
   <para>The binary back-end can be split on project level, this is called
    partitioning.</para>
-  <para>On one partition following services needs to be configured and
+  <para>On one partition the following services need to be configured and
    run:</para>
   <orderedlist>
    <listitem>
@@ -855,7 +855,7 @@ systemctl start obsworker</screen>
   <para>The configuration is done in the back-end config file <emphasis
     role="strong">/usr/lib/obs/server/BSConfig.pm</emphasis>. Most parts of the
    file can be shared between the back-ends.</para>
-  <para>Here the important parts of the mainbackend of out testobs.org
+  <para>Here are the important parts of the mainbackend of our testobs.org
    installation:</para>
   <screen>[...]
 my $hostname = Net::Domain::hostfqdn() || 'localhost';
@@ -1008,7 +1008,7 @@ systemctl start obswarden.service</screen>
     <screen>check_ntp_time -H pool.ntp.org -w 0.5 -c 1</screen>
    </sect3>
    <sect3 xml:id="monitoring-common-checks-ping-check-that-the-server-is-alive">
-    <title>Ping: Checking That the Server Is Alive</title>
+    <title>Ping: Checking that the Server is Alive</title>
     <para>This plugin checks if the server responds to a ping request and it
      will output a warning if the respond time exceeds 200ms or 30 percent
      package loss (-w 200.0,30%) and output a critical if the respond time

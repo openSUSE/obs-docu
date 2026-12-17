@@ -2953,7 +2953,7 @@ if (-r $hostconfig) {
   <sect2 xml:id="src-obs-tree-jobs-directory">
    <title><filename>jobs</filename> Directory</title>
    <para>The build jobs are stored in the /srv/obs/jobs directory. They are
-    organized bybuild architecture:</para>
+    organized by build architecture:</para>
    <screen>jobs
 ├── armv7l
 ├── i586
