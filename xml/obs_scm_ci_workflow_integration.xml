@@ -111,7 +111,7 @@
         , <link
         xlink:href="https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#creating-a-personal-access-token">GitLab's</link>
         and <link
-        xlink:href="https://docs.gitea.io/en-us/api-usage/#generating-and-listing-api-tokens">Gitea's</link>
+        xlink:href="https://docs.gitea.com/development/api-usage/#generating-and-listing-api-tokens">Gitea's</link>
         documentation to learn how.</para>
       </sect3>
 
