@@ -341,6 +341,15 @@ Support: pax debbuild</screen>
                HEALTHCHECK amongst others.</para>
        </listitem>
       </varlistentry>
+      <varlistentry xml:id="vl-prjconfig-buildflags-patchinfo-type-synced">
+        <term><parameter>patchinfo-type-synced</parameter></term>
+       <listitem>
+         <para>Patchinfo packages collect binaries only initial by default. Aftwards they
+               update only metadata, but a newer binary build is not taken. 
+               In staging projects this behaviour may not be wanted and can get set to update
+               binaries always using this flag.</para>
+       </listitem>
+      </varlistentry>
      </variablelist>
     </listitem>
    </varlistentry>
