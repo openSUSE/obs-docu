@@ -201,6 +201,80 @@ Constraint: hardware:disk:size unit=M 4000
    build recipes the values must be given <emphasis>without</emphasis>
    quotes (<literal>unit=G</literal>, <literal>exclude=true</literal>).
    </para></note>
+  <sect2 xml:id="constraint-syntax-conditional">
+   <title>Conditional constraints</title>
+   <para>
+    In a <filename>_constraints</filename> file, use an
+    <tag>overwrite</tag> element to change constraints for specific build
+    architectures or packages. Place these elements inside
+    <tag>constraints</tag>, after the general constraints.
+    Each <tag>overwrite</tag> contains a <tag>conditions</tag> element
+    followed by the constraints to apply when the conditions match.
+   </para>
+   <para>The following conditions are supported:</para>
+   <variablelist>
+    <varlistentry>
+     <term><tag>arch</tag></term>
+     <listitem>
+      <para>
+       Matches the build architecture. Multiple <tag>arch</tag> elements
+       match if the build uses any of the listed architectures.
+      </para>
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+     <term><tag>package</tag></term>
+     <listitem>
+      <para>
+       Matches the OBS package name. Multiple <tag>package</tag> elements
+       match if any of the listed names matches. The scheduler also checks
+       the part of the package name before its first dot, if present.
+      </para>
+     </listitem>
+    </varlistentry>
+   </variablelist>
+   <para>
+    When both types of condition are specified, the architecture and the
+    package must both match. Omitting either type leaves that type
+    unrestricted.
+   </para>
+   <para>
+    Only the constraint values specified in a matching
+    <tag>overwrite</tag> are replaced or added. Other constraint values are
+    retained. If multiple overwrite blocks match, they are applied in
+    document order: a later block can replace a value set by an earlier
+    block. For repeated properties, such as the CPU flag list, the new list
+    replaces the previous list rather than extending it.
+   </para>
+   <para>
+    In the following example, all builds require at least 12 GiB of free
+    disk space and 4 GiB of memory (including swap space). The package
+    <literal>example</literal>, when built for <literal>riscv64</literal>,
+    instead requires at least 8 GiB of memory. Its disk space constraint
+    remains unchanged.
+   </para>
+   <screen language="xml">&lt;constraints&gt;
+  &lt;hardware&gt;
+    &lt;disk&gt;
+      &lt;size unit="G"&gt;12&lt;/size&gt;
+    &lt;/disk&gt;
+    &lt;memory&gt;
+      &lt;size unit="G"&gt;4&lt;/size&gt;
+    &lt;/memory&gt;
+  &lt;/hardware&gt;
+  &lt;overwrite&gt;
+    &lt;conditions&gt;
+      &lt;arch&gt;riscv64&lt;/arch&gt;
+      &lt;package&gt;example&lt;/package&gt;
+    &lt;/conditions&gt;
+    &lt;hardware&gt;
+      &lt;memory&gt;
+        &lt;size unit="G"&gt;8&lt;/size&gt;
+      &lt;/memory&gt;
+    &lt;/hardware&gt;
+  &lt;/overwrite&gt;
+&lt;/constraints&gt;</screen>
+  </sect2>
   <sect2>
    <title><literal>hostlabel</literal></title>
    <para> The "hostlabel" qualifier is any string which can be assigned to
