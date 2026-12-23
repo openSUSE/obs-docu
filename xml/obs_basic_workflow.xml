@@ -670,6 +670,61 @@ Fri Aug 23 08:42:42 UTC 2017 - &exampleuser_mail;</screen>
 <!--     directory is downloaded with the <filename>_aggregate</filename> file.-->
      contains the <filename>_aggregate</filename> file.
     </para>
+    <para>
+     Edit the <filename>_aggregate</filename> file to control which source
+     repositories supply binaries to each target repository. Within each
+     <tag>aggregate</tag> element, the <tag>repository</tag> elements have the
+     following meaning:
+    </para>
+    <variablelist>
+     <varlistentry>
+      <term><tag class="attribute">target</tag></term>
+      <listitem>
+       <para>
+        Matches the repository name in the destination project. If omitted,
+        the mapping matches all destination repositories.
+       </para>
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+      <term><tag class="attribute">source</tag></term>
+      <listitem>
+       <para>
+        Specifies the repository name in the source project from which to
+        aggregate the binaries. A matching mapping without a
+        <tag class="attribute">source</tag> contributes no source repository.
+       </para>
+      </listitem>
+     </varlistentry>
+    </variablelist>
+    <para>
+     If no mapping matches a destination repository, &obsa; uses a repository
+     with the same name in the source project. If multiple mappings match,
+     &obsa; uses the source repositories specified by all matching mappings.
+     Thus, defining a mapping for one target does not disable aggregation
+     for other targets.
+    </para>
+    <para>
+     For example, assume the destination project contains the repositories
+     <literal>QA</literal> and <literal>standard</literal>. To aggregate
+     binaries from the source repository <literal>standard</literal> into
+     <literal>QA</literal>, but not into the destination repository
+     <literal>standard</literal>, use the following configuration:
+    </para>
+    <screen language="xml">&lt;aggregatelist>
+  &lt;aggregate project="devel:example">
+    &lt;package>example&lt;/package>
+    &lt;repository target="QA" source="standard"/>
+    &lt;repository target="standard"/>
+  &lt;/aggregate>
+&lt;/aggregatelist></screen>
+    <para>
+     Without the last <tag>repository</tag> element, the destination
+     repository <literal>standard</literal> would also aggregate from the
+     source repository <literal>standard</literal> through the same-name
+     fallback. Other destination repositories, if present, still use this
+     fallback unless a mapping matches them.
+    </para>
    </sect3>
    <sect3 xml:id="sec-obs-basicworkflow-reuse-linking">
     <title>Linking a Package</title>
