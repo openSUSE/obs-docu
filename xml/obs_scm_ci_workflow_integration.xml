@@ -270,7 +270,7 @@
         xlink:href="https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html">GitLab
         events</link>
         and <link
-        xlink:href="https://docs.gitea.io/en-us/webhooks/">Gitea
+        xlink:href="https://docs.gitea.com/usage/repository/webhooks/">Gitea
         events</link>.</para>
       </sect3>
 
