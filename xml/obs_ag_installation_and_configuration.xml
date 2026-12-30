@@ -599,7 +599,7 @@ systemctl start memcached.service</screen>
    <para>
     After changing the Admin password, set up &osccmd; to use the
     Admin account for more changes. Here an example:</para>
-   <screen>osc -c ~/.obsadmin_osc.rc -A https://api.testobs.org</screen>
+   <screen>osc --config ~/.obsadmin_osc.rc -A https://api.testobs.org</screen>
    <para>Follow the instructions on the terminal.</para>
    <warning>
     <para>The password is stored in clear text in this file by default, so you
@@ -609,7 +609,7 @@ systemctl start memcached.service</screen>
      refer to the osc documentation for this.</para>
    </warning>
    <para>Now you can check out the main configuration of the OBS:</para>
-   <screen>osc -c ~/.obsadmin_osc.rc api /configuration &gt;/tmp/obs.config
+   <screen>osc --config ~/.obsadmin_osc.rc api /configuration &gt;/tmp/obs.config
 cat /tmp/obs.config
 &lt;configuration&gt;
   &lt;title&gt;Open Build Service&lt;/title&gt;
@@ -772,7 +772,7 @@ cat /tmp/obs.config
 
    <para>You should edit this file according to your preferences, then sent it
     back to the server:</para>
-   <screen>osc -c ~/.obsadmin_osc.rc api /configuration -T /tmp/obs.config</screen>
+   <screen>osc --config ~/.obsadmin_osc.rc api /configuration -T /tmp/obs.config</screen>
    <para>If you want to use an interconnect to another OBS instance to reuse
     the build targets you can do this as Admin via the Web UI or create a
     project with a <emphasis role="strong">remoteurl</emphasis> tag (see <xref
@@ -791,13 +791,13 @@ openSUSE:12.3 project as specified on the opensuse.org Build Service.
    <para>You can create the project using a file with the above content with
      <emphasis role="strong">osc</emphasis> like
     this:</para>
-   <screen>osc -c ~/.obsadmin_osc.rc meta prj openSUSE.org -F /tmp/openSUSE.org.meta</screen>
+   <screen>osc --config ~/.obsadmin_osc.rc meta prj openSUSE.org -F /tmp/openSUSE.org.meta</screen>
    <para>You also can import binary distribution, see <xref
      linkend="managing-build-targets-importing-distributions"/> for this.</para>
    <para>The OBS has a list of available distributions used for build. This
     list is displayed to user, if they are adding repositories to their
     projects. This list can be managed via the API path /distributions</para>
-   <screen>osc -c ~/.obsadmin_osc.rc api /distributions &gt; /tmp/distributions.xml</screen>
+   <screen>osc --config ~/.obsadmin_osc.rc api /distributions &gt; /tmp/distributions.xml</screen>
    <para>Example distributions.xml file:</para>
    <screen>&lt;distributions&gt;
   &lt;distribution vendor="SUSE" version="SLE-12-SP1" id="137"&gt;
@@ -813,7 +813,7 @@ openSUSE:12.3 project as specified on the opensuse.org Build Service.
 &lt;/distributions&gt;</screen>
    <para>You can add your own distributions here and update the list on the
     server:</para>
-   <screen>osc -c ~/.obsadmin_osc.rc api /distributions -T /tmp/distributions.xml</screen>
+   <screen>osc --config ~/.obsadmin_osc.rc api /distributions -T /tmp/distributions.xml</screen>
   </sect2>
  </sect1>
  <sect1 xml:id="worker-farm">
